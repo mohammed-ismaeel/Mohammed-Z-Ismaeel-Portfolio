@@ -1,0 +1,135 @@
+{
+  "seo": {
+    "title": "Mohammed Ismaeel | Full-Stack Developer",
+    "description": "Full-Stack Developer passionate about building modern, scalable, and high-performance web applications."
+  },
+  "common": {
+    "devName": "Dev.",
+    "firstName": "Mohammed",
+    "downloadCv": "Download CV",
+    "letsTalk": "Let's Talk",
+    "allRightsReserved": "@ 2026. All Rights Reserved",
+    "designedAndDeveloped": "Designed & Developed by",
+    "authorName": "MOHAMMED ISMAEEL"
+  },
+  "navigation": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "skills": "Skills",
+    "projects": "Projects",
+    "contact": "Contact",
+    "menu": "Menu",
+    "language": "Language",
+    "switchLanguage": "Switch Language"
+  },
+  "hero": {
+    "badge": "FULL-STACK DEVELOPER",
+    "typingText": "HEY! I'm Mohammed, I Build Full-Stack Web Applications.",
+    "description": "I'm a Full-Stack Developer passionate about building modern, scalable, and high-performance web applications. I turn ideas into complete digital solutions by combining intuitive front-end experiences with robust back-end systems and efficient database architectures.",
+    "cta": "Let's Talk",
+    "stats": {
+      "experience": "Experience",
+      "experienceVal": "3 Y.",
+      "projects": "Projects",
+      "projectsVal": "12 +",
+      "clients": "Happy Clients",
+      "clientsVal": "10"
+    }
+  },
+  "about": {
+    "badge": "About Me",
+    "title": "I'm a Full-Stack Developer",
+    "p1": "I'm a Software Engineering graduate and Full-Stack Developer focused on building modern, reliable, and scalable web applications.",
+    "p2": "I work across the entire development process, from crafting responsive and intuitive user interfaces with React and Next.js to developing robust back-end systems and APIs using Node.js, NestJS, and Laravel.",
+    "p3": "With a strong interest in clean architecture, database design, and performance optimization, I enjoy turning complex ideas into practical digital solutions that deliver real value.",
+    "myProjects": "My Projects",
+    "downloadCv": "Download CV",
+    "facebook": "Facebook Profile",
+    "twitter": "Twitter Profile"
+  },
+  "services": {
+    "badge": "WHAT I DO",
+    "titlePrefix": "Building Digital Solutions From",
+    "titleHighlight": "Frontend to Backend.",
+    "description": "I combine modern technologies, software engineering principles, and practical problem-solving to build complete web applications. From intuitive user interfaces to scalable backend systems and well-structured databases, I focus on creating reliable digital solutions that are built to perform and grow.",
+    "frontendTitle": "Frontend Development",
+    "frontendDesc": "Building modern, responsive, and high-performance interfaces using React, Next.js, TypeScript, and Tailwind CSS.",
+    "backendTitle": "Backend Development",
+    "backendDesc": "Developing scalable server-side applications, RESTful APIs, and business logic using Node.js, NestJS, and Laravel.",
+    "databaseTitle": "Database Design",
+    "databaseDesc": "Designing structured database systems, efficient data models, and reliable data relationships using PostgreSQL, MySQL, and Prisma.",
+    "fullstackTitle": "Full-Stack Solutions",
+    "fullstackDesc": "Integrating frontend, backend, and databases into complete web applications with a focus on clean architecture, maintainability, and performance."
+  },
+  "skills": {
+    "titlePrefix": "My",
+    "titleHighlight": "Skills",
+    "description": "I work with a diverse set of modern technologies and tools across the full-stack development ecosystem. From building dynamic user interfaces to developing robust backend systems and managing databases, I continuously expand my technical skills to create efficient and scalable web applications."
+  },
+  "projects": {
+    "titlePrefix": "My",
+    "titleHighlight": "Projects",
+    "description": "A curated collection of web applications, platforms, and digital products I have built, showcasing full-stack capabilities, clean architecture, and modern engineering standards.",
+    "show": "Show",
+    "tools": "Tools",
+    "portfolioBadge": "Portfolio",
+    "bestTitlePrefix": "The Best",
+    "bestTitleHighlight": "Projects",
+    "moreProjects": "More Projects"
+  },
+  "projectDetails": {
+    "back": "Back",
+    "backToProjects": "Back to Projects",
+    "viewProject": "View Project",
+    "liveDemo": "Live Demo",
+    "githubRepo": "GitHub Repository",
+    "basicLanguages": "Basic Languages:",
+    "technologies": "Technologies:",
+    "frameworks": "Frameworks:",
+    "libraries": "Libraries:",
+    "keyFeatures": "Key Features:"
+  },
+  "discuss": {
+    "titleLine1": "Got a project in mind?",
+    "titleLine2": "Let’s talk about it!",
+    "description": "Hey there! Have an idea for a web application or an existing project that needs improvement? I'd love to help bring it to life. From intuitive front-end experiences to powerful back-end systems and database solutions, let's work together to build something reliable, scalable, and impactful.",
+    "cta": "Let's Work Together"
+  },
+  "contact": {
+    "badge": "Contact",
+    "titlePrefix": "Let's Discuss Your",
+    "titleHighlight": "Project",
+    "callMe": "Call me",
+    "callValue": "+963 998-740-059",
+    "emailMe": "Email me",
+    "emailValue": "mohammed.z.ismaeel@gmail.com",
+    "address": "Address",
+    "addressValue": "Rukn-Aldin, Damascus, Syria.",
+    "fullName": "Full name",
+    "fullnamePlaceholder": "Full name",
+    "name": "Full name",
+    "yourEmail": "Your email",
+    "emailPlaceholder": "Your email",
+    "email": "Your email",
+    "yourPhone": "Your Phone",
+    "phonePlaceholder": "Your Phone",
+    "phone": "Your Phone",
+    "subject": "Subject",
+    "subjectPlaceholder": "Subject",
+    "budget": "Budget",
+    "budgetPlaceholder": "Budget",
+    "message": "Message",
+    "messagePlaceholder": "Message",
+    "submit": "Submit",
+    "submitting": "Submitting...",
+    "success": "Your message has been sent successfully!",
+    "error": "Failed to send message. Please try again."
+  },
+  "footer": {
+    "rights": "@ 2026. All Rights Reserved",
+    "credit": "Designed & Developed by",
+    "author": "MOHAMMED ISMAEEL"
+  }
+}
+

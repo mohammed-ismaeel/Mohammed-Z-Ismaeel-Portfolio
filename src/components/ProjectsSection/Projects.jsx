@@ -1,6 +1,6 @@
 import "./ProjectsStyle.css";
 import Button from "../Button/Button";
-import MyProjects from "../MyProjects";
+import MyProjects, { getLocalizedProject } from "../MyProjects";
 
 import React, { useRef, useState, useEffect } from "react";
 // Import Swiper React components
@@ -18,10 +18,18 @@ import { EffectCoverflow, Pagination } from "swiper/modules";
 import detailsButtonIcon from "./../../assets/images/Icon.svg";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useTranslation } from "react-i18next";
 
 const Projects = () => {
+  const { t, i18n } = useTranslation();
+  const isRtl = i18n.dir() === "rtl";
   const swiperRef = useRef(null);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+  const initialProjectIndex = Math.max(
+    0,
+    MyProjects.findIndex((project) => project.id === 8)
+  );
 
   useEffect(() => {
     const handleResize = () => {
@@ -75,7 +83,8 @@ const Projects = () => {
           animate={animateNow ? { opacity: 1, y: 0 } : { opacity: 0, y: -100 }}
           transition={{ duration: 0.7 }}
         >
-          My <span className="text-blue">Projects</span>
+          {t("projects.titlePrefix")}{" "}
+          <span className="text-blue">{t("projects.titleHighlight")}</span>
         </motion.h1>
         <motion.p
           className="text-slate-400 text-center w-4/5 my-0 mx-auto leading-7 max-lg:text-base max-sm:text-sm"
@@ -83,10 +92,7 @@ const Projects = () => {
           animate={animateNow ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          Welcome to the review section of my projects. Here you will find a
-          collection of prjects that I have devloped using my skills in user
-          interface design and programming. Get ready to explore a world of
-          creativity and attractive design.
+          {t("projects.description")}
         </motion.p>
 
         <motion.div
@@ -97,6 +103,8 @@ const Projects = () => {
           <div className="flex justify-center items-center gap-12 pt-14 w-full max-lg:gap-8 max-sm:gap-4 max-sm:pt-8">
             <main className="slider-main-container max-lg:w-full">
               <Swiper
+                key={`projects-swiper-${i18n.language}`}
+                dir={isRtl ? "rtl" : "ltr"}
                 onSwiper={(swiper) => (swiperRef.current = swiper)}
                 effect={isMobile ? "slide" : "coverflow"}
                 grabCursor={true}
@@ -104,7 +112,7 @@ const Projects = () => {
                 slidesPerView={isMobile ? 1.2 : "auto"}
                 spaceBetween={isMobile ? 16 : 0}
                 loop={true}
-                initialSlide={Math.floor(MyProjects.length / 2)}
+                initialSlide={initialProjectIndex}
                 coverflowEffect={
                   !isMobile
                     ? {
@@ -117,65 +125,82 @@ const Projects = () => {
                     : undefined
                 }
                 modules={isMobile ? [Pagination] : [EffectCoverflow, Pagination]}
-                className="mySwiper h-96 max-lg:h-80 max-sm:h-64 flex"
+                className="mySwiper h-[430px] max-lg:h-[370px] max-sm:h-[310px] flex"
               >
-                {MyProjects?.map((ele, index) => (
-                  <SwiperSlide
-                    key={index}
-                    className={isMobile ? "w-[85%] max-w-[320px]" : "w-1/3 glass-panel rounded-2xl overflow-hidden"}
-                  >
-                    <div className="swiper-card h-full">
-                      <div className="project-img h-3/4 overflow-hidden relative">
-                        <div className="overlay">
-                          <Link
-                            to={`Details/${ele.id}`}
-                            className="flex gap-2 items-center text-xl max-sm:text-base"
-                          >
-                            <span>Show</span>
-                            <FontAwesomeIcon icon="fa-solid fa-arrow-up-right-from-square" />{" "}
-                          </Link>
-                        </div>
+                {MyProjects?.map((ele, index) => {
+                  const proj = getLocalizedProject(ele, i18n.language);
+                  return (
+                    <SwiperSlide
+                      key={index}
+                      className={
+                        isMobile
+                          ? "w-[85%] max-w-[320px]"
+                          : "w-1/3 glass-panel rounded-2xl overflow-hidden"
+                      }
+                    >
+                      <div className="swiper-card h-full flex flex-col">
+                        <div className="project-img h-[68%] overflow-hidden relative">
+                          <div className="overlay">
+                            <Link
+                              to={`Details/${ele.id}`}
+                              className="flex gap-2 items-center text-xl max-sm:text-base"
+                            >
+                              <span>{t("projects.show")}</span>
+                              <FontAwesomeIcon icon="fa-solid fa-arrow-up-right-from-square" />{" "}
+                            </Link>
+                          </div>
 
-                        <img
-                          src={ele.urlimage}
-                          loading="lazy"
-                          alt={`project-${index}`}
-                        />
-                      </div>
-                      <div className="mt-5 flex justify-between text-left px-5 max-sm:px-3 max-sm:mt-3">
-                        <div>
-                          <h1 className="text-xl max-sm:text-sm font-bold text-white">
-                            {ele.title}
-                          </h1>
-                          <p className="text-slate-400 text-lg max-sm:text-xs">
-                            Tools: {ele.tools}
-                          </p>
+                          <img
+                            src={ele.urlimage}
+                            loading="lazy"
+                            alt={proj.title}
+                            className="w-full h-full object-cover object-top"
+                          />
                         </div>
-                        <div className="details-button w-8 h-8 max-sm:w-6 max-sm:h-6">
-                          <a href={ele.demo} target="_blank" rel="noopener noreferrer">
-                            <img
-                              src={detailsButtonIcon}
-                              alt=""
-                              className="w-full h-full"
-                            />
-                          </a>
+                        <div className="mt-4 flex-1 flex justify-between text-start px-5 pb-4 max-sm:px-3 max-sm:mt-2.5 max-sm:pb-3">
+                          <div className="pe-2">
+                            <h1 className="text-xl max-sm:text-sm font-bold text-white">
+                              {proj.title}
+                            </h1>
+                            <p className="text-slate-400 text-base max-sm:text-xs pt-1 leading-relaxed">
+                              {t("projects.tools")}: {proj.tools}
+                            </p>
+                          </div>
+                          {ele.demo && (
+                            <div className="details-button w-8 h-8 max-sm:w-6 max-sm:h-6 shrink-0">
+                              <a
+                                href={ele.demo}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                <img
+                                  src={detailsButtonIcon}
+                                  alt=""
+                                  className="w-full h-full"
+                                />
+                              </a>
+                            </div>
+                          )}
                         </div>
                       </div>
-                    </div>
-                  </SwiperSlide>
-                ))}
+                    </SwiperSlide>
+                  );
+                })}
               </Swiper>
 
               <div
                 className="nav-btn custom-prev-button text-blue absolute top-1/2 -left-10 transform -translate-y-1/2 cursor-pointer z-10 max-lg:-left-6 max-sm:-left-4"
                 onClick={() => swiperRef.current?.slidePrev()}
+                aria-label="Previous slide"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
                   width="40"
                   height="40"
-                  className="main-grid-item-icon glass-panel rounded-xl border border-blue/40 opacity-90 max-sm:w-8 max-sm:h-8 max-md:w-10 max-md:h-10 max-md:opacity-100"
+                  className={`main-grid-item-icon glass-panel rounded-xl border border-blue/40 opacity-90 max-sm:w-8 max-sm:h-8 max-md:w-10 max-md:h-10 max-md:opacity-100 ${
+                    isRtl ? "rotate-180" : ""
+                  }`}
                   fill="none"
                   stroke="#007fff"
                   strokeLinecap="round"
@@ -190,13 +215,16 @@ const Projects = () => {
               <div
                 className="nav-btn custom-next-button text-blue absolute top-1/2 -right-10 transform -translate-y-1/2 cursor-pointer z-10 max-lg:-right-6 max-sm:-right-4"
                 onClick={() => swiperRef.current?.slideNext()}
+                aria-label="Next slide"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
                   width="40"
                   height="40"
-                  className="main-grid-item-icon glass-panel rounded-xl border border-blue/40 opacity-90 max-sm:w-8 max-sm:h-8 max-md:w-10 max-md:h-10 max-md:opacity-100"
+                  className={`main-grid-item-icon glass-panel rounded-xl border border-blue/40 opacity-90 max-sm:w-8 max-sm:h-8 max-md:w-10 max-md:h-10 max-md:opacity-100 ${
+                    isRtl ? "rotate-180" : ""
+                  }`}
                   fill="none"
                   stroke="#007fff"
                   strokeLinecap="round"
@@ -212,7 +240,7 @@ const Projects = () => {
         </motion.div>
 
         <Button
-          contentButton={"More Projects"}
+          contentButton={t("projects.moreProjects")}
           href={"https://github.com/mohammed-ismaeel/"}
           target={"_blank"}
         />

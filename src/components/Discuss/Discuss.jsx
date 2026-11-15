@@ -1,8 +1,9 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 const Discuss = () => {
-
+  const { t } = useTranslation();
   const ref = useRef(null);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const isInView = useInView(ref, { amount: isMobile ? 0.01 : 0.4 });
@@ -28,7 +29,6 @@ const Discuss = () => {
 
       const sectionTop = ref.current?.getBoundingClientRect().top;
 
-      // إذا طلع القسم من الشاشة للأعلى فقط
       if (direction === "up" && sectionTop > window.innerHeight) {
         setAnimateNow(false);
       }
@@ -38,7 +38,6 @@ const Discuss = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [prevScroll, direction]);
 
-  // التحكم بالأنيميشن بناءً على اتجاه التمرير والرؤية
   useEffect(() => {
     if (isMobile) {
       setAnimateNow(true);
@@ -59,7 +58,7 @@ const Discuss = () => {
           animate={animateNow ? { opacity: 1, y: 0 } : { opacity: 0, y: -100 }}
           transition={{ duration: 0.7 }}
         >
-          Got a project in mind? <br /> Let’s talk about it!
+          {t("discuss.titleLine1")} <br /> {t("discuss.titleLine2")}
         </motion.h1>
 
         <motion.p
@@ -69,10 +68,7 @@ const Discuss = () => {
           animate={animateNow ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          Hey there! I’d love to help you bring your ideas to life through
-          smart, modern web interfaces. Whether you’re starting from scratch or
-          looking to improve an existing project, I’m here to listen,
-          collaborate, and build something that truly works for you.
+          {t("discuss.description")}
         </motion.p>
         <motion.a
           ref={ref}
@@ -82,7 +78,7 @@ const Discuss = () => {
           animate={animateNow ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          Let's work Together
+          {t("discuss.cta")}
         </motion.a>
       </div>
     </div>

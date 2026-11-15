@@ -6,6 +6,27 @@
   scroll-behavior: smooth;
 }
 
+html[lang="ar"],
+html[lang="ar"] body,
+html[dir="rtl"],
+html[dir="rtl"] body,
+.rtl,
+.rtl * {
+  font-family: 'Cairo', 'Work Sans', sans-serif;
+}
+
+html[lang="ar"] .section-kicker,
+html[dir="rtl"] .section-kicker {
+  letter-spacing: 0.04em;
+}
+
+[dir="rtl"] input,
+[dir="rtl"] textarea,
+[dir="rtl"] select,
+[dir="rtl"] button {
+  font-family: 'Cairo', 'Work Sans', sans-serif;
+}
+
 html, body {
   overflow-x: hidden;
   max-width: 100%;

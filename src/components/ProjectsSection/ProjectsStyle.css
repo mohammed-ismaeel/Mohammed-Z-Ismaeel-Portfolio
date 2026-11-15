@@ -1,6 +1,8 @@
 .projects .button {
   margin-top: 50px;
-  width: 140px;
+  min-width: 140px;
+  width: auto;
+  padding: 0 1.5rem;
   height: 45px;
 }
 

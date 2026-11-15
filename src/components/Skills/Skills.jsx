@@ -9,11 +9,21 @@ import reactIcon from "./../../assets/images/react.webp";
 import sassIcon from "./../../assets/images/sass.webp";
 import phpIcon from "./../../assets/images/php.png";
 import laravelIcon from "./../../assets/images/laravel.png";
+import typescriptIcon from "./../../assets/images/TypeScript.png";
+import reactNativeIcon from "./../../assets/images/React_Native.png";
+import nextjsIcon from "./../../assets/images/Next.js.png";
+import nodejsIcon from "./../../assets/images/Node.js.png";
+import nestjsIcon from "./../../assets/images/NestJS.png";
+import postgresqlIcon from "./../../assets/images/PostgreSQL.png";
+import dockerIcon from "./../../assets/images/Docker.png";
+import githubIcon from "./../../assets/images/Github.png";
 
 import { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 const Skills = () => {
+  const { t } = useTranslation();
   const ref = useRef(null);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const isInView = useInView(ref, { amount: isMobile ? 0.01 : 0.2 });
@@ -75,7 +85,7 @@ const Skills = () => {
             }
             transition={{ duration: 0.7 }}
           >
-            My <span className="text-blue">Skills</span>
+            {t("skills.titlePrefix") ? `${t("skills.titlePrefix")} ` : ""}<span className="text-blue">{t("skills.titleHighlight")}</span>
           </motion.h1>
 
           <motion.p
@@ -84,14 +94,23 @@ const Skills = () => {
             animate={animateNow ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            I offer end-to-end web development expertise — from designing sleek,
-            responsive front-end interfaces to developing efficient and scalable
-            back-end architectures, delivering complete and high-performing
-            digital solutions.
+            {t("skills.description")}
           </motion.p>
         </div>
         <div className="flex flex-wrap pt-10 gap-y-12 gap-x-32 max-lg:gap-x-16 max-lg:gap-y-10 max-sm:gap-x-8 max-sm:gap-y-8 justify-center">
           {[
+            {
+              icon: reactIcon,
+              title: "React",
+            },
+            {
+              icon: nextjsIcon,
+              title: "Next.js",
+            },
+            {
+              icon: typescriptIcon,
+              title: "TypeScript",
+            },
             {
               icon: htmlIcon,
               title: "HTML",
@@ -101,36 +120,56 @@ const Skills = () => {
               title: "CSS",
             },
             {
-              icon: sassIcon,
-              title: "Sass",
+              icon: tailwindIcon,
+              title: "Tailwind CSS",
             },
             {
               icon: bootstrapIcon,
               title: "Bootstrap",
             },
             {
-              icon: tailwindIcon,
-              title: "TailwindCss",
+              icon: sassIcon,
+              title: "Sass",
+            },
+            {
+              icon: nodejsIcon,
+              title: "Node.js",
+            },
+            {
+              icon: nestjsIcon,
+              title: "NestJS",
+            },
+            {
+              icon: laravelIcon,
+              title: "Laravel",
+            },
+            {
+              icon: phpIcon,
+              title: "PHP",
+            },
+            {
+              icon: reactNativeIcon,
+              title: "React Native",
+            },
+            {
+              icon: postgresqlIcon,
+              title: "PostgreSQL",
+            },
+            {
+              icon: mysqlIcon,
+              title: "MySQL",
             },
             {
               icon: gitIcon,
               title: "Git",
             },
             {
-              icon: reactIcon,
-              title: "React",
+              icon: githubIcon,
+              title: "GitHub",
             },
             {
-              icon: phpIcon,
-              title: "Php",
-            },
-            {
-              icon: mysqlIcon,
-              title: "MySql",
-            },
-            {
-              icon: laravelIcon,
-              title: "Laravel",
+              icon: dockerIcon,
+              title: "Docker",
             },
           ].map((skill, i) => (
             <motion.div

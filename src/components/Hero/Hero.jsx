@@ -2,9 +2,12 @@ import { useEffect, useState } from "react";
 import AchievementCard from "../AchievementCard/AchievementCard";
 import Button from "../Button/Button";
 import { motion } from "framer-motion";
-import heroImg from "./../../assets/images/my.jpg";
+import heroImg from "./../../assets/images/my.png";
+import { useTranslation } from "react-i18next";
+
 const Hero = () => {
-  const fullText = "HEY! I'm Mohammed, Fullstack Developer";
+  const { t, i18n } = useTranslation();
+  const fullText = t("hero.typingText");
   const [displayedText, setDisplayedText] = useState("");
   const [isTypingDone, setIsTypingDone] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
@@ -25,6 +28,8 @@ const Hero = () => {
       return;
     }
 
+    setDisplayedText("");
+    setIsTypingDone(false);
     let index = 0;
     const interval = setInterval(() => {
       setDisplayedText(fullText.slice(0, index + 1));
@@ -35,10 +40,9 @@ const Hero = () => {
       }
     }, 80);
     return () => clearInterval(interval);
-  }, [isMobile, fullText]);
+  }, [isMobile, fullText, i18n.language]);
 
-  const description =
-    "I'm a junior Full Stack Developer with expertise in building dynamic and efficient web applications. I create seamless user experiences by blending clean front-end designs with powerful back-end functionality using the latest technologies.";
+  const description = t("hero.description");
 
   const words = description.split(" ");
 
@@ -73,15 +77,14 @@ const Hero = () => {
       id="Home"
     >
       <div className="hero-text relative max-w-xl max-lg:max-w-full max-lg:px-4">
-        <p className="section-kicker mx-0 max-lg:mx-auto text-sm max-sm:text-xs">Fullstack Developer</p>
+        <p className="section-kicker mx-0 max-lg:mx-auto text-sm max-sm:text-xs">{t("hero.badge")}</p>
         <h1
-          className="text-white text-6xl font-black leading-tight tracking-[-0.05em] max-xl:text-5xl max-lg:text-4xl max-sm:text-3xl max-[400px]:text-2xl"
+          className="text-white text-[48px] font-black leading-tight tracking-[-0.05em] max-xl:text-[43px] max-lg:text-[32px] max-sm:text-[27px] max-[400px]:text-[21px]"
         >
           {displayedText}
           <span
-            className={`border-r-4 border-blue ${
-              isTypingDone ? "animate-blink" : ""
-            }`}
+            className={`border-r-4 border-blue ${isTypingDone ? "animate-blink" : ""
+              }`}
           >
             &nbsp;
           </span>
@@ -90,7 +93,7 @@ const Hero = () => {
         <p className="my-info text-slate-300 text-lg py-5 px-0 max-xl:text-base max-lg:text-sm max-sm:text-xs flex flex-wrap gap-1 justify-start max-lg:justify-center leading-8 max-lg:leading-7">
           {words.map((word, i) => (
             <motion.span
-              key={i}
+              key={`${word}-${i}`}
               custom={i}
               variants={wordVariants}
               initial="hidden"
@@ -106,7 +109,7 @@ const Hero = () => {
           animate={isTypingDone ? "visible" : "hidden"}
           custom={1.8}
         >
-          <Button contentButton={"Say Hello"} href={"#Contact"} />
+          <Button contentButton={t("hero.cta")} href={"#Contact"} />
         </motion.div>
         <motion.div
           className="achievements-cards flex w-full gap-3 mt-16 max-lg:mt-8 max-sm:mt-6 max-sm:gap-2 max-sm:justify-center"
@@ -115,9 +118,9 @@ const Hero = () => {
           animate={isTypingDone ? "visible" : "hidden"}
           custom={2.4}
         >
-          <AchievementCard value={"1 Y."} detail={"Experince"} />
-          <AchievementCard value={"12 +"} detail={"Project"} />
-          <AchievementCard value={"5"} detail={"Happy Client"} />
+          <AchievementCard value={t("hero.stats.experienceVal")} detail={t("hero.stats.experience")} />
+          <AchievementCard value={t("hero.stats.projectsVal")} detail={t("hero.stats.projects")} />
+          <AchievementCard value={t("hero.stats.clientsVal")} detail={t("hero.stats.clients")} />
         </motion.div>
       </div>
       <div className="hero-img w-1/3 rounded-full glass-panel p-3 outline-blue outline-1 outline shadow-[0_0_120px_rgba(56,189,248,0.22)] max-lg:w-3/5 max-lg:mt-8 max-sm:w-4/5 max-sm:mt-6 max-[400px]:w-full max-[400px]:rounded-2xl">

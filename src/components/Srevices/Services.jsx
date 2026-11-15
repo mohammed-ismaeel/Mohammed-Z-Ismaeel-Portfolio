@@ -2,12 +2,11 @@ import ServicesCard from "../ServicesCard/ServicesCard";
 
 import { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
-import { MdPhoneIphone } from "react-icons/md";
-import { FaSmileBeam } from "react-icons/fa";
-import { FiDatabase, FiFigma } from "react-icons/fi";
-import { FaCode } from "react-icons/fa";
+import { LuMonitor, LuServer, LuDatabase, LuLayers } from "react-icons/lu";
+import { useTranslation } from "react-i18next";
 
 const Services = () => {
+  const { t } = useTranslation();
   const ref = useRef(null);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const isInView = useInView(ref, { amount: isMobile ? 0.01 : 0.2 });
@@ -56,13 +55,23 @@ const Services = () => {
       className="services w-4/5 mx-auto my-0 py-36 px-0 max-xl:py-28 max-lg:py-24 max-sm:py-20 max-sm:w-11/12"
       id="Services"
     >
+      <motion.p
+        className="section-kicker"
+        initial={{ opacity: 0, y: 40 }}
+        animate={animateNow ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+        transition={{ duration: 0.6, delay: 0.1 }}
+      >
+        <span>{t("services.badge")}</span>
+      </motion.p>
+
       <motion.h1
         className="text-white text-center text-4xl font-black pb-6 tracking-[-0.04em] max-lg:text-3xl max-sm:text-2xl"
         initial={{ opacity: 0, y: -100 }}
         animate={animateNow ? { opacity: 1, y: 0 } : { opacity: 0, y: -100 }}
         transition={{ duration: 0.7 }}
       >
-        Education & <span className="text-blue">Experience</span>
+        {t("services.titlePrefix")}{" "}
+        <span className="text-blue">{t("services.titleHighlight")}</span>
       </motion.h1>
 
       <motion.p
@@ -71,34 +80,30 @@ const Services = () => {
         animate={animateNow ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
         transition={{ duration: 0.6, delay: 0.2 }}
       >
-        I will show you some of my skills in designing and programming user
-        interfaces, in addition to mmy experience in using modern web
-        technologies and creative tools, Find out how I can help you turn your
-        ideas into user experiences Amazing and innovative on the web!
+        {t("services.description")}
       </motion.p>
       <div className="cards flex justify-between gap-6 mt-12 flex-wrap max-xl:justify-center max-lg:gap-4 max-sm:gap-3 items-stretch">
         {[
           {
-            icon: <MdPhoneIphone style={{fontSize:'80px'}}/>,
-            title: "Responsive Web Design",
-            desc: "I build websites that look great and function smoothly across all screen sizes, ensuring a seamless and adaptive user experience.",
+            icon: <LuMonitor style={{ fontSize: "80px" }} />,
+            title: t("services.frontendTitle"),
+            desc: t("services.frontendDesc"),
           },
           {
-            icon: <FaSmileBeam style={{fontSize:'80px'}}/>,
-            title: "Interactive UI/UX Experiences",
-            desc: "I enhance interfaces to be clean, intuitive, and engaging by applying modern design principles and focusing on usability and accessibility.",
+            icon: <LuServer style={{ fontSize: "80px" }} />,
+            title: t("services.backendTitle"),
+            desc: t("services.backendDesc"),
           },
           {
-            icon: <FaCode style={{fontSize:'80px'}}/>,
-            title: "Fullstack Development",
-            desc: "Skilled in both frontend and backend technologies to develop scalable web applications. proficient in React, Laravel, PHP, MySQL, and RESTful APIs.",
+            icon: <LuDatabase style={{ fontSize: "80px" }} />,
+            title: t("services.databaseTitle"),
+            desc: t("services.databaseDesc"),
           },
           {
-            icon: <FiDatabase style={{fontSize:'80px'}}/>,
-            title: "Backend Architecture & APIs",
-            desc: "Experienced in designing secure, maintainable backend systems, creating robust APIs, and managing relational databases with Laravel and MySQL.",
+            icon: <LuLayers style={{ fontSize: "80px" }} />,
+            title: t("services.fullstackTitle"),
+            desc: t("services.fullstackDesc"),
           },
-
         ].map((card, i) => (
           <motion.div
             key={i}

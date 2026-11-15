@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaXmark } from "react-icons/fa6";
+import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
+import { useTranslation } from "react-i18next";
 
 const Sidebar = ({ navLinks, onClose, activeSection }) => {
+  const { t, i18n } = useTranslation();
+  const isRtl = i18n.language === "ar" || i18n.language?.startsWith("ar");
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
 
   useEffect(() => {
@@ -27,11 +31,11 @@ const Sidebar = ({ navLinks, onClose, activeSection }) => {
 
       {/* Sidebar */}
       <motion.div
-        initial={{ x: "100%" }}
+        initial={{ x: isRtl ? "-100%" : "100%" }}
         animate={{ x: 0 }}
-        exit={{ x: "100%" }}
+        exit={{ x: isRtl ? "-100%" : "100%" }}
         transition={{ type: "spring", damping: 25, stiffness: 200 }}
-        className="fixed top-0 right-0 h-full w-80 max-sm:w-72 max-[400px]:w-64 glass-panel z-[1000000] border-l border-blue/20 shadow-[0_0_100px_rgba(56,189,248,0.15)]"
+        className={`fixed top-0 ${isRtl ? "left-0 border-r" : "right-0 border-l"} h-full w-80 max-sm:w-72 max-[400px]:w-64 glass-panel z-[1000000] border-blue/20 shadow-[0_0_100px_rgba(56,189,248,0.15)]`}
       >
         <div className="flex flex-col h-full">
           {/* Header */}
@@ -41,7 +45,7 @@ const Sidebar = ({ navLinks, onClose, activeSection }) => {
                 <span className="text-blue font-bold text-lg">M</span>
               </div>
               <span className="text-white font-semibold text-lg tracking-tight">
-                Menu
+                {t("navigation.menu")}
               </span>
             </div>
             <button
@@ -52,15 +56,22 @@ const Sidebar = ({ navLinks, onClose, activeSection }) => {
             </button>
           </div>
 
+          {/* Language Switcher in Sidebar */}
+          <div className="px-6 pt-4 pb-2 flex items-center justify-between border-b border-blue/5">
+            <span className="text-slate-400 text-sm font-medium">{t("navigation.language")}</span>
+            <LanguageSwitcher />
+          </div>
+
           {/* Navigation */}
           <div className="flex-1 overflow-y-auto py-6 px-4">
             <ul className="flex flex-col gap-2">
               {navLinks?.map((ele, index) => {
                 const isActive = activeSection === ele;
+                const label = t(`navigation.${ele.toLowerCase()}`, ele);
                 return (
                   <motion.li
                     key={index}
-                    initial={{ opacity: 0, x: 20 }}
+                    initial={{ opacity: 0, x: isRtl ? -20 : 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: isMobile ? 0 : index * 0.05 }}
                   >
@@ -80,7 +91,7 @@ const Sidebar = ({ navLinks, onClose, activeSection }) => {
                       {isActive && (
                         <motion.div
                           layoutId="activeIndicator"
-                          className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-blue rounded-r-full"
+                          className={`absolute ${isRtl ? "right-0 rounded-l-full" : "left-0 rounded-r-full"} top-1/2 -translate-y-1/2 w-1 h-8 bg-blue`}
                           transition={{ type: "spring", stiffness: 300, damping: 30 }}
                         />
                       )}
@@ -94,10 +105,10 @@ const Sidebar = ({ navLinks, onClose, activeSection }) => {
                         }
                         transition-all duration-300
                       `}>
-                        {ele.charAt(0)}
+                        {label.charAt(0)}
                       </span>
 
-                      <span className="flex-1">{ele}</span>
+                      <span className="flex-1">{label}</span>
 
                       {/* Arrow indicator */}
                       {isActive && (
@@ -116,7 +127,7 @@ const Sidebar = ({ navLinks, onClose, activeSection }) => {
 
           {/* Social Links */}
           <div className="p-6 border-t border-blue/10">
-            <p className="text-slate-400 text-sm mb-4 text-center">Connect with me</p>
+            <p className="text-slate-400 text-sm mb-4 text-center">{t("common.letsTalk")}</p>
             <ul className="flex justify-center gap-3 max-sm:gap-2">
               {[
                 {

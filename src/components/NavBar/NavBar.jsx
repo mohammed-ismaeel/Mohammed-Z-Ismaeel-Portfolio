@@ -1,8 +1,11 @@
 import Button from "../Button/Button";
 import React, { useEffect } from "react";
 import { FaBars } from "react-icons/fa6";
+import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
+import { useTranslation } from "react-i18next";
 
-const NavBar = ({ onClick, navLinks,onSidebar }) => {
+const NavBar = ({ onClick, navLinks, onSidebar }) => {
+  const { t } = useTranslation();
   useEffect(() => {
     const menu = document.querySelector(".menu");
     const menuLinks = menu.querySelectorAll("a");
@@ -120,23 +123,27 @@ const NavBar = ({ onClick, navLinks,onSidebar }) => {
       </div>
       <ul className="flex gap-4 menu max-lg:hidden">
         {navLinks?.map((ele, index) => {
+          const label = t(`navigation.${ele.toLowerCase()}`, ele);
           return (
             <li key={index} className={`nav-link ${index === 0 ? "nav-active" : ""}`}>
               <a
                 href={`#${ele}`}
                 className={`text-slate-200 inline-block relative px-3.5 py-1.5 z-10 font-medium hover:cursor-pointer no-underline hover:text-blue transition-colors`}
               >
-                {ele}
+                {label}
               </a>
             </li>
           );
         })}
       </ul>
 
-      <div className="flex gap-5 lg:hidden">
-        <button className="text-white" onClick={onSidebar}>
-          <FaBars style={{ fontSize: "25px" }} />
-        </button>
+      <div className="flex items-center gap-4">
+        <LanguageSwitcher className="max-sm:hidden" />
+        <div className="flex gap-5 lg:hidden">
+          <button className="text-white" onClick={onSidebar} aria-label={t("navigation.menu")}>
+            <FaBars style={{ fontSize: "25px" }} />
+          </button>
+        </div>
       </div>
     </nav>
     </div>

@@ -12,7 +12,10 @@ import ScrollToHashElement from "../components/ScrollToHashElement";
 import NavBar from "../components/NavBar/NavBar";
 import Sidebar from "../components/Sidebar/Sidebar";
 import { AnimatePresence } from "framer-motion";
+import { useTranslation } from "react-i18next";
+
 const HomePage = ({ onClick }) => {
+  const { t, i18n } = useTranslation();
   const [isVisible, setIsVisible] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("Home");
@@ -24,6 +27,14 @@ const HomePage = ({ onClick }) => {
     "Projects",
     "Contact",
   ];
+
+  useEffect(() => {
+    document.title = t("seo.title");
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute("content", t("seo.description"));
+    }
+  }, [i18n.language, t]);
 
   const updateScrollState = () => {
     setIsVisible(window.pageYOffset > 0);
@@ -109,9 +120,10 @@ const HomePage = ({ onClick }) => {
       {isVisible && (
         <a
           href="#"
-          className="go-top text-white fixed right-10 z-[1000] bg-blue px-3 py-2 rounded-md max-sm:right-5 bottom-4"
+          aria-label="Scroll to top"
+          className="go-top text-white fixed right-10 z-[1000] bg-blue px-3 py-2 rounded-md max-sm:right-5 bottom-4 shadow-[0_0_30px_rgba(56,189,248,0.4)]"
         >
-          <i class="fa-solid fa-angles-up"></i>
+          <i className="fa-solid fa-angles-up"></i>
         </a>
       )}
       <ScrollToHashElement />
