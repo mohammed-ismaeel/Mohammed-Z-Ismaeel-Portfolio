@@ -104,7 +104,7 @@ const Projects = () => {
             <main className="slider-main-container max-lg:w-full">
               <Swiper
                 key={`projects-swiper-${i18n.language}`}
-                dir={isRtl ? "rtl" : "ltr"}
+                dir="ltr"
                 onSwiper={(swiper) => (swiperRef.current = swiper)}
                 effect={isMobile ? "slide" : "coverflow"}
                 grabCursor={true}
@@ -198,9 +198,7 @@ const Projects = () => {
                   viewBox="0 0 24 24"
                   width="40"
                   height="40"
-                  className={`main-grid-item-icon glass-panel rounded-xl border border-blue/40 opacity-90 max-sm:w-8 max-sm:h-8 max-md:w-10 max-md:h-10 max-md:opacity-100 ${
-                    isRtl ? "rotate-180" : ""
-                  }`}
+                  className="main-grid-item-icon glass-panel rounded-xl border border-blue/40 opacity-90 max-sm:w-8 max-sm:h-8 max-md:w-10 max-md:h-10 max-md:opacity-100"
                   fill="none"
                   stroke="#007fff"
                   strokeLinecap="round"
@@ -222,9 +220,7 @@ const Projects = () => {
                   viewBox="0 0 24 24"
                   width="40"
                   height="40"
-                  className={`main-grid-item-icon glass-panel rounded-xl border border-blue/40 opacity-90 max-sm:w-8 max-sm:h-8 max-md:w-10 max-md:h-10 max-md:opacity-100 ${
-                    isRtl ? "rotate-180" : ""
-                  }`}
+                  className="main-grid-item-icon glass-panel rounded-xl border border-blue/40 opacity-90 max-sm:w-8 max-sm:h-8 max-md:w-10 max-md:h-10 max-md:opacity-100"
                   fill="none"
                   stroke="#007fff"
                   strokeLinecap="round"

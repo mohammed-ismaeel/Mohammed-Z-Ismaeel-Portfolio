@@ -2,8 +2,8 @@ import { useEffect, useRef } from "react";
 
 const MouseGlow = () => {
   const glowRef = useRef(null);
-  const mousePos = useRef({ x: 0, y: 0 });
-  const glowPos = useRef({ x: 0, y: 0 });
+  const mousePos = useRef({ x: -1000, y: -1000 });
+  const glowPos = useRef({ x: -1000, y: -1000 });
   const animationFrameRef = useRef(null);
   const isMobileRef = useRef(false);
 
@@ -32,7 +32,7 @@ const MouseGlow = () => {
       glowPos.current.x += (mousePos.current.x - glowPos.current.x) * smoothness;
       glowPos.current.y += (mousePos.current.y - glowPos.current.y) * smoothness;
 
-      // Apply GPU-accelerated transform instead of left/top
+      // Apply GPU-accelerated transform from physical viewport origin (0, 0)
       if (glowRef.current) {
         glowRef.current.style.transform = `translate3d(${glowPos.current.x - 300}px, ${glowPos.current.y - 300}px, 0)`;
       }
@@ -62,12 +62,18 @@ const MouseGlow = () => {
   return (
     <div
       ref={glowRef}
-      className="fixed pointer-events-none"
+      className="fixed top-0 left-0 pointer-events-none"
       style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        right: "auto",
+        bottom: "auto",
         width: 600,
         height: 600,
         zIndex: 1,
-        background: "radial-gradient(circle, rgba(0, 140, 255, 0.20) 0%, rgba(0, 180, 255, 0.15) 30%, transparent 70%)",
+        background:
+          "radial-gradient(circle, rgba(0, 140, 255, 0.20) 0%, rgba(0, 180, 255, 0.15) 30%, transparent 70%)",
         filter: "blur(100px)",
         willChange: "transform",
       }}

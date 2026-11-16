@@ -66,6 +66,101 @@ const Skills = () => {
     }
   }, [isInView, direction, isMobile]);
 
+  // Optical scaling calibration to equalize perceived visual weight across icons
+  // accounting for different source asset padding ratios while keeping 100% of original identity
+  const skillsData = [
+    {
+      icon: reactIcon,
+      title: "React",
+      scale: 1.0,
+    },
+    {
+      icon: nextjsIcon,
+      title: "Next.js",
+      scale: 1.20,
+    },
+    {
+      icon: typescriptIcon,
+      title: "TypeScript",
+      scale: 1.20,
+    },
+    {
+      icon: htmlIcon,
+      title: "HTML",
+      scale: 1.0,
+    },
+    {
+      icon: cssIcon,
+      title: "CSS",
+      scale: 1.0,
+    },
+    {
+      icon: tailwindIcon,
+      title: "Tailwind CSS",
+      scale: 1.04,
+    },
+    {
+      icon: bootstrapIcon,
+      title: "Bootstrap",
+      scale: 0.88,
+    },
+    {
+      icon: sassIcon,
+      title: "Sass",
+      scale: 0.80,
+    },
+    {
+      icon: nodejsIcon,
+      title: "Node.js",
+      scale: 1.18,
+    },
+    {
+      icon: nestjsIcon,
+      title: "NestJS",
+      scale: 1.18,
+    },
+    {
+      icon: laravelIcon,
+      title: "Laravel",
+      scale: 0.78,
+    },
+    {
+      icon: phpIcon,
+      title: "PHP",
+      scale: 0.76,
+    },
+    {
+      icon: reactNativeIcon,
+      title: "React Native",
+      scale: 1.10,
+    },
+    {
+      icon: postgresqlIcon,
+      title: "PostgreSQL",
+      scale: 1.08,
+    },
+    {
+      icon: mysqlIcon,
+      title: "MySQL",
+      scale: 1.02,
+    },
+    {
+      icon: gitIcon,
+      title: "Git",
+      scale: 1.0,
+    },
+    {
+      icon: githubIcon,
+      title: "GitHub",
+      scale: 1.22,
+    },
+    {
+      icon: dockerIcon,
+      title: "Docker",
+      scale: 1.08,
+    },
+  ];
+
   return (
     <div className="parent">
       <section
@@ -98,80 +193,7 @@ const Skills = () => {
           </motion.p>
         </div>
         <div className="flex flex-wrap pt-10 gap-y-12 gap-x-32 max-lg:gap-x-16 max-lg:gap-y-10 max-sm:gap-x-8 max-sm:gap-y-8 justify-center">
-          {[
-            {
-              icon: reactIcon,
-              title: "React",
-            },
-            {
-              icon: nextjsIcon,
-              title: "Next.js",
-            },
-            {
-              icon: typescriptIcon,
-              title: "TypeScript",
-            },
-            {
-              icon: htmlIcon,
-              title: "HTML",
-            },
-            {
-              icon: cssIcon,
-              title: "CSS",
-            },
-            {
-              icon: tailwindIcon,
-              title: "Tailwind CSS",
-            },
-            {
-              icon: bootstrapIcon,
-              title: "Bootstrap",
-            },
-            {
-              icon: sassIcon,
-              title: "Sass",
-            },
-            {
-              icon: nodejsIcon,
-              title: "Node.js",
-            },
-            {
-              icon: nestjsIcon,
-              title: "NestJS",
-            },
-            {
-              icon: laravelIcon,
-              title: "Laravel",
-            },
-            {
-              icon: phpIcon,
-              title: "PHP",
-            },
-            {
-              icon: reactNativeIcon,
-              title: "React Native",
-            },
-            {
-              icon: postgresqlIcon,
-              title: "PostgreSQL",
-            },
-            {
-              icon: mysqlIcon,
-              title: "MySQL",
-            },
-            {
-              icon: gitIcon,
-              title: "Git",
-            },
-            {
-              icon: githubIcon,
-              title: "GitHub",
-            },
-            {
-              icon: dockerIcon,
-              title: "Docker",
-            },
-          ].map((skill, i) => (
+          {skillsData.map((skill, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, x: -100 }}
@@ -181,8 +203,19 @@ const Skills = () => {
               transition={{ duration: 0.5, delay: 0.5 + i * 0.1 }}
             >
               <div className="card flex flex-col justify-center items-center gap-3 glow-card">
-                <div className="skills-icon w-32 max-lg:w-28 max-sm:w-24 rounded-2xl p-4 max-sm:p-3 flex justify-center items-center glass-panel border border-blue/10">
-                  <img src={skill.icon} alt="" className="w-full" />
+                <div className="skills-icon w-32 h-32 max-lg:w-28 max-lg:h-28 max-sm:w-24 max-sm:h-24 aspect-square rounded-2xl p-4 max-sm:p-3 flex justify-center items-center glass-panel border border-blue/10 overflow-hidden">
+                  <div className="w-full h-full flex items-center justify-center">
+                    <img
+                      src={skill.icon}
+                      alt={skill.title}
+                      className="w-full h-full object-contain transition-transform duration-300 pointer-events-none"
+                      style={
+                        skill.scale
+                          ? { transform: `scale(${skill.scale})` }
+                          : undefined
+                      }
+                    />
+                  </div>
                 </div>
                 <h3 className="text-white text-lg font-semibold max-sm:text-base">
                   {skill.title}

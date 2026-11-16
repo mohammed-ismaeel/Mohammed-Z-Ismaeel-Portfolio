@@ -227,7 +227,7 @@ const ProjectDetails = ({ onClick }) => {
 
       {/* Top Bar Navigation */}
       <div className="fixed top-0 left-0 w-full z-[999999] pointer-events-none">
-        <div className="w-[92%] max-w-7xl h-14 flex justify-between items-center mx-auto mt-4 px-8 py-0 glass-panel rounded-2xl max-lg:px-6 max-sm:px-3 pointer-events-auto">
+        <div className="w-[94%] max-w-7xl h-14 max-sm:h-12 flex justify-between items-center mx-auto mt-4 max-sm:mt-2.5 px-8 max-lg:px-6 max-sm:px-3 max-[360px]:px-2 py-0 glass-panel rounded-2xl pointer-events-auto">
           <button
             onClick={() => {
               if (window.history.length > 1) {
@@ -236,26 +236,26 @@ const ProjectDetails = ({ onClick }) => {
                 window.location.href = "/#Projects";
               }
             }}
-            className="group text-blue flex items-center gap-2 max-sm:gap-1.5 cursor-pointer glass-panel rounded-xl px-4 py-2 max-sm:px-3 max-sm:py-2 border border-blue/20 shadow-[0_0_30px_rgba(56,189,248,0.12)] hover:shadow-[0_0_50px_rgba(56,189,248,0.2)] hover:border-blue/40 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 bg-transparent"
+            className="group text-blue flex items-center gap-2 max-sm:gap-1.5 cursor-pointer glass-panel rounded-xl px-4 py-2 max-sm:px-2.5 max-sm:py-1.5 border border-blue/20 shadow-[0_0_30px_rgba(56,189,248,0.12)] hover:shadow-[0_0_50px_rgba(56,189,248,0.2)] hover:border-blue/40 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 bg-transparent shrink-0"
           >
-            <div className="w-7 h-7 max-sm:w-6 max-sm:h-6 rounded-lg bg-blue/10 border border-blue/30 flex items-center justify-center group-hover:bg-blue/20 group-hover:border-blue/50 transition-all duration-300">
+            <div className="w-7 h-7 max-sm:w-6 max-sm:h-6 rounded-lg bg-blue/10 border border-blue/30 flex items-center justify-center shrink-0 group-hover:bg-blue/20 group-hover:border-blue/50 transition-all duration-300">
               <FontAwesomeIcon
                 icon={isRtl ? "fa-solid fa-chevron-right" : "fa-solid fa-chevron-left"}
-                className="text-base max-sm:text-sm"
+                className="text-base max-sm:text-xs"
               />
             </div>
             <span className="font-medium text-base max-sm:hidden">
               {t("projectDetails.backToProjects")}
             </span>
-            <span className="font-medium text-base hidden max-sm:inline">
+            <span className="font-medium text-sm hidden max-sm:inline whitespace-nowrap">
               {t("projectDetails.back")}
             </span>
             <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-blue/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           </button>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 max-sm:gap-2 max-[360px]:gap-1.5 shrink-0">
             <LanguageSwitcher />
-            <div className="logo text-2xl font-bold text-white tracking-tight">
+            <div className="logo text-2xl max-lg:text-xl max-sm:text-base max-[360px]:text-sm font-bold text-white tracking-tight shrink-0 whitespace-nowrap">
               Dev.<span className="text-blue">Mohammed</span>
             </div>
           </div>

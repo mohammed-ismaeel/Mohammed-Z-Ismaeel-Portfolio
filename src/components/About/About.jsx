@@ -152,7 +152,7 @@ const About = () => {
               id="download-button"
               href="/Mohammed%20Ismaeel%20CV.pdf"
               download="Mohammed Ismaeel CV.pdf"
-              className="flex justify-center items-center gap-3 bg-transparent w-48 max-sm:w-full text-blue border border-solid border-blue/50 rounded-xl hover:bg-blue hover:text-white hover:cursor-pointer hover:border hover:border-solid hover:border-white transition-all duration-300"
+              className="flex justify-center items-center gap-3 bg-transparent w-48 h-11 min-h-[44px] max-sm:w-full text-nowrap px-5 text-blue border border-solid border-blue/50 rounded-xl hover:bg-blue hover:text-white hover:cursor-pointer hover:border hover:border-solid hover:border-white transition-all duration-300"
             >
               <span className="font-semibold">{t("about.downloadCv")}</span>
               <i className="fa-solid fa-circle-down"></i>
