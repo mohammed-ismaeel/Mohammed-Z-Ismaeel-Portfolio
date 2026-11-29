@@ -131,7 +131,7 @@ const Sidebar = ({ navLinks, onClose, activeSection }) => {
             <ul className="flex justify-center gap-3 max-sm:gap-2">
               {[
                 {
-                  href: "https://www.facebook.com/profile.php?id=100021454752122&mibextid=ZbWKwL",
+                  href: "https://www.facebook.com/share/1Dhj8N7uFV/",
                   icon: "fa-brands fa-square-facebook",
                 },
                 {
@@ -139,7 +139,7 @@ const Sidebar = ({ navLinks, onClose, activeSection }) => {
                   icon: "fa-brands fa-telegram",
                 },
                 {
-                  href: "www.linkedin.com",
+                  href: "https://www.linkedin.com/in/mohammedzismaeel",
                   icon: "fa-brands fa-linkedin",
                 },
                 {
@@ -147,7 +147,7 @@ const Sidebar = ({ navLinks, onClose, activeSection }) => {
                   icon: "fa-brands fa-square-github",
                 },
                 {
-                  href: "https://www.instagram.com/mohammad___ismaeel?igsh=MTE5ZGoycWZiejIwbw==",
+                  href: "https://www.instagram.com/vx._366?bqrl=MTE5ZGoycWZiejIwbw==",
                   icon: "fa-brands fa-square-instagram",
                 },
               ].map((social, index) => (

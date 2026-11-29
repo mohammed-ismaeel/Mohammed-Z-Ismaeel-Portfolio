@@ -45,8 +45,7 @@
     "p3": "With a strong interest in clean architecture, database design, and performance optimization, I enjoy turning complex ideas into practical digital solutions that deliver real value.",
     "myProjects": "My Projects",
     "downloadCv": "Download CV",
-    "facebook": "Facebook Profile",
-    "twitter": "Twitter Profile"
+    "facebook": "Facebook Profile"
   },
   "services": {
     "badge": "WHAT I DO",
@@ -63,7 +62,7 @@
     "fullstackDesc": "Integrating frontend, backend, and databases into complete web applications with a focus on clean architecture, maintainability, and performance."
   },
   "skills": {
-    "titlePrefix": "My",
+    "titlePrefix": "MY",
     "titleHighlight": "Skills",
     "description": "I work with a diverse set of modern technologies and tools across the full-stack development ecosystem. From building dynamic user interfaces to developing robust backend systems and managing databases, I continuously expand my technical skills to create efficient and scalable web applications."
   },
@@ -132,4 +131,3 @@
     "author": "MOHAMMED ISMAEEL"
   }
 }
-

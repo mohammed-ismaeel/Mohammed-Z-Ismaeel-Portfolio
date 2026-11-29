@@ -16,6 +16,7 @@ i18n
     resources,
     fallbackLng: "en",
     supportedLngs: ["en", "ar"],
+    returnEmptyString: true,
     detection: {
       order: ["localStorage", "navigator"],
       caches: ["localStorage"],

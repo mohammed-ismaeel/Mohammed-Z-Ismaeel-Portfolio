@@ -67,7 +67,7 @@ const About = () => {
             <ul className="flex list-none justify-between gap-2">
               <li>
                 <a
-                  href="https://www.facebook.com/profile.php?id=100021454752122&mibextid=ZbWKwL"
+                  href="https://www.facebook.com/share/1Dhj8N7uFV/"
                   target="_blank"
                   className="group relative flex items-center justify-center w-10 h-10 max-sm:w-8 max-sm:h-8 rounded-xl bg-slate-800/50 border border-slate-600/30 text-slate-300 hover:text-white hover:border-blue/50 hover:bg-blue/10 transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(56,189,248,0.4)]"
                 >
@@ -77,17 +77,7 @@ const About = () => {
               </li>
               <li>
                 <a
-                  href="https://x.com/MohammedIs87422"
-                  target="_blank"
-                  className="group relative flex items-center justify-center w-10 h-10 max-sm:w-8 max-sm:h-8 rounded-xl bg-slate-800/50 border border-slate-600/30 text-slate-300 hover:text-white hover:border-blue/50 hover:bg-blue/10 transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(56,189,248,0.4)]"
-                >
-                  <i className="fa-brands fa-square-x-twitter text-xl max-sm:text-lg"></i>
-                  <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-blue/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="www.linkedin.com"
+                  href="https://www.linkedin.com/in/mohammedzismaeel"
                   target="_blank"
                   className="group relative flex items-center justify-center w-10 h-10 max-sm:w-8 max-sm:h-8 rounded-xl bg-slate-800/50 border border-slate-600/30 text-slate-300 hover:text-white hover:border-blue/50 hover:bg-blue/10 transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(56,189,248,0.4)]"
                 >
@@ -107,7 +97,7 @@ const About = () => {
               </li>
               <li>
                 <a
-                  href="https://www.instagram.com/mohammad___ismaeel?igsh=MTE5ZGoycWZiejIwbw=="
+                  href="https://www.instagram.com/vx._366?bqrl=MTE5ZGoycWZiejIwbw=="
                   target="_blank"
                   className="group relative flex items-center justify-center w-10 h-10 max-sm:w-8 max-sm:h-8 rounded-xl bg-slate-800/50 border border-slate-600/30 text-slate-300 hover:text-white hover:border-blue/50 hover:bg-blue/10 transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(56,189,248,0.4)]"
                 >

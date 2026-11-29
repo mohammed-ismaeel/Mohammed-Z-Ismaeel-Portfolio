@@ -16,7 +16,7 @@ const Footer = () => {
         <li>
           <a
             className="group w-10 h-10 glass-panel rounded-xl border border-blue/20 flex items-center justify-center hover:border-blue/40 hover:shadow-[0_0_30px_rgba(56,189,248,0.25)] transition-all duration-300 hover:scale-110 hover:-translate-y-1"
-            href="https://www.facebook.com/profile.php?id=100021454752122&mibextid=ZbWKwL"
+            href="https://www.facebook.com/share/1Dhj8N7uFV/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Facebook"
@@ -38,7 +38,7 @@ const Footer = () => {
         <li>
           <a
             className="group w-10 h-10 glass-panel rounded-xl border border-blue/20 flex items-center justify-center hover:border-blue/40 hover:shadow-[0_0_30px_rgba(56,189,248,0.25)] transition-all duration-300 hover:scale-110 hover:-translate-y-1"
-            href="https://www.linkedin.com"
+            href="https://www.linkedin.com/in/mohammedzismaeel"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
@@ -60,7 +60,7 @@ const Footer = () => {
         <li>
           <a
             className="group w-10 h-10 glass-panel rounded-xl border border-blue/20 flex items-center justify-center hover:border-blue/40 hover:shadow-[0_0_30px_rgba(56,189,248,0.25)] transition-all duration-300 hover:scale-110 hover:-translate-y-1"
-            href="https://www.instagram.com/mohammad___ismaeel?igsh=MTE5ZGoycWZiejIwbw=="
+            href="https://www.instagram.com/vx._366?bqrl=MTE5ZGoycWZiejIwbw=="
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"

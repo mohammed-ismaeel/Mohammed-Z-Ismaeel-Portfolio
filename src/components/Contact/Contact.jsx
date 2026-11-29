@@ -64,7 +64,7 @@ const Contact = () => {
       </motion.p>
       <motion.h1
         ref={ref}
-        className="text-white max-sm:text-2xl max-sm:text-wrap text-4xl w-max my-0 mx-auto font-black pt-3 tracking-[-0.04em] max-lg:text-3xl text-center"
+        className="text-white text-center text-4xl font-black pt-3 tracking-[-0.04em] max-lg:text-3xl max-sm:text-2xl w-full max-w-full my-0 mx-auto"
         initial={{ opacity: 0, y: -100 }}
         animate={animateNow ? { opacity: 1, y: 0 } : { opacity: 0, y: -100 }}
         transition={{ duration: 0.7 }}
